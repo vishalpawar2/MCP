@@ -1,0 +1,408 @@
+/**
+ * MAPS design tokens — mirrors Figma variable collections (incl. QA node `291:6465`, set `483-7775`).
+ *
+ * `get_variable_defs` via MCP requires a selected layer in the file; values below are reconciled from
+ * Figma MCP `get_design_context` / prior `get_variable_defs` calls and Dev Mode paths such as
+ * `colors/action/*`, `component/spacing/*`, `font/*`, `component/radius/*`, `component/stroke/*`.
+ *
+ * Theme: `:root` = light, `.dark` on `document.documentElement` = dark (see `tailwind.config` darkMode: 'class').
+ * Theme-aware icons: prefer inline SVG with `stroke="currentColor"` + `--ds-*` / `text-*` tokens — not Figma raster `<img>` URLs.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+:root {
+  /* font/family/* — primary UI sans + control-specific */
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --ds-font-button: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* font/size/* + font/line-height/* (body1 = 16 / 24) */
+  --ds-text-xs: 0.75rem;
+  --ds-text-sm: 0.875rem;
+  --ds-text-base: 1rem;
+  --ds-text-md: 1.0625rem;
+  --ds-text-lg: 1.125rem;
+  --ds-text-xl: 1.25rem;
+  --ds-text-2xl: 1.5rem;
+  --ds-text-3xl: 1.875rem;
+
+  --ds-leading-xs: 1rem;
+  --ds-leading-sm: 1.25rem;
+  --ds-leading-base: 1.5rem;
+  --ds-leading-md: 1.5rem;
+  --ds-leading-lg: 1.75rem;
+  --ds-leading-xl: 1.75rem;
+  --ds-leading-2xl: 2rem;
+  --ds-leading-3xl: 2.25rem;
+
+  --ds-font-normal: 400;
+  --ds-font-medium: 500;
+  --ds-font-semibold: 600;
+  --ds-font-bold: 700;
+
+  /* font/letter-spacing/body — 0.4px @ 16px */
+  --ds-tracking-body: 0.025em;
+  /** font/letter-spacing/title — Figma App Card (4342:21284) h3 uppercase */
+  --ds-tracking-title: 0.1em;
+
+  /** Figma `colors/semantic/error-text` — App Card “Critical Threats” emphasis */
+  --ds-semantic-error-text: #d8230b;
+
+  /* component/spacing/gap-* */
+  --ds-space-xxs: 0.125rem; /* gap-xxs — 2px */
+  --ds-space-xs: 0.25rem; /* 4px */
+  --ds-space-sm: 0.5rem; /* gap-rg — 8px */
+  --ds-space-md: 0.75rem; /* gap-md — 12px */
+  --ds-space-lg: 1rem; /* gap-lg — 16px */
+  --ds-space-xl: 1.5rem;
+  --ds-space-2xl: 2rem;
+
+  /* component/stroke/line-* */
+  --ds-stroke-sm: 1px;
+  --ds-stroke-md: 2px;
+
+  /* component/radius/rad-* */
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-md: 0.375rem;
+  --ds-radius-lg: 0.5rem;
+  --ds-radius-xl: 0.75rem;
+  --ds-radius-2xl: 1rem;
+  --ds-radius-full: 9999px;
+
+  /* Elevation — light */
+  --ds-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --ds-shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --ds-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.1), 0 4px 6px -4px rgb(15 23 42 / 0.08);
+  --ds-shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
+
+  --ds-z-dropdown: 1000;
+  --ds-z-sticky: 1020;
+  --ds-z-modal: 1050;
+  --ds-z-popover: 1060;
+  --ds-z-tooltip: 1070;
+
+  /* colors/action/* — Button (2808:6654); light surfaces */
+  --ds-action-primary-rest: #3054b1;
+  --ds-action-primary-hover: #274493;
+  --ds-action-primary-pressed: #1f3575;
+  --ds-action-on-primary: #ffffff;
+  --ds-action-focus-border: #6b8cd9;
+  --ds-action-secondary-fg: #c7d3f3;
+  --ds-action-secondary-hover-bg: #111c3e;
+  --ds-action-secondary-pressed-bg: #182757;
+  --ds-action-disabled-container: #2a3647;
+  --ds-action-disabled-on-container: #5a6b85;
+
+  /**
+   * Secondary outline pill + close (Figma `4449:52572`) — `colors/action/secondary-hover` / `secondary-pressed`
+   * on light surfaces; dark theme uses `.dark` secondary hover/pressed below.
+   */
+  --ds-button-secondary-outline-hover-bg: #e6ebfa;
+  --ds-button-secondary-outline-pressed-bg: #c7d3f3;
+  /** Outline buttons disabled stroke + label — Figma `4449:52572` / `colors/action/disabled-*`. */
+  --ds-action-disabled-outline-border: #d7dce3;
+  --ds-action-disabled-outline-fg: #7b8aa3;
+
+  /**
+   * Pill + close on MAPS dark chrome (`4449:52572` frame) — white label, faint stroke; hover navy + light-blue stroke.
+   */
+  --ds-button-pill-chrome-border: rgba(255, 255, 255, 0.35);
+  --ds-button-pill-chrome-border-hover: #c7d3f3;
+  --ds-button-pill-chrome-hover-bg: #1e293b;
+  --ds-button-pill-chrome-pressed-bg: #334155;
+  --ds-button-pill-chrome-disabled-border: rgba(255, 255, 255, 0.22);
+  --ds-button-pill-chrome-disabled-fg: rgba(255, 255, 255, 0.38);
+
+  /* Toggle (40000224:6268) — paths from Figma MCP */
+  --ds-toggle-off-track: #c7d3f3; /* colors/action/secondary-pressed */
+  --ds-toggle-off-thumb: #3054b1;
+  --ds-toggle-off-thumb-hover: #274493;
+  --ds-toggle-off-thumb-active: #1f3575;
+  --ds-toggle-on-track: #3054b1;
+  --ds-toggle-on-track-hover: #274493;
+  --ds-toggle-on-track-active: #1f3575;
+  --ds-toggle-on-thumb: #ffffff;
+  --ds-toggle-on-thumb-hover: #f1f5f9;
+  --ds-toggle-disabled-off-track: #d7dce3; /* colors/action/disabled-container */
+  --ds-toggle-disabled-on-track: #7b8aa3; /* colors/action/disabled-on-container */
+  --ds-color-focus-ring: #9bb2e8; /* colors/action/focus-border in toggle */
+
+  /**
+   * Icon Button (3170:9882) — `colors/action/primary-rest` border; hover/pressed fills from Figma MCP.
+   * Icon stroke uses `--ds-icon-button-icon*` so SVG `currentColor` tracks light/dark (raster assets do not).
+   */
+  --ds-icon-button-border: #3054b1;
+  --ds-icon-button-bg-hover: #e6ebfa;
+  --ds-icon-button-bg-pressed: #c7d3f3;
+  --ds-icon-button-border-disabled: #d7dce3;
+  --ds-icon-button-icon: #3054b1;
+  --ds-icon-button-icon-disabled: #94a3b8;
+
+  /* Semantic — light */
+  --ds-color-background: #f8fafc;
+  --ds-color-foreground: #0f172a;
+  --ds-color-muted: #64748b;
+  --ds-color-border: #e2e8f0;
+  --ds-color-ring: #6b8cd9;
+  /* colors/neutral/primary-text */
+  --ds-color-text-primary: #111111;
+
+  /**
+   * Status Indicator (4133:13767) — `colors/semantic/success-text`, `colors/neutral/tertiary-text`.
+   */
+  --ds-status-indicator-success-text: #197b1b;
+  --ds-status-indicator-inactive-text: #5a6b85;
+
+  --ds-color-primary: #3054b1;
+  --ds-color-primary-hover: #274493;
+  --ds-color-primary-active: #1f3575;
+  --ds-color-primary-disabled: #94a3d4;
+  --ds-color-primary-fg: #ffffff;
+
+  --ds-color-secondary: #475569;
+  --ds-color-secondary-hover: #334155;
+  --ds-color-secondary-active: #1e293b;
+  --ds-color-secondary-disabled: #cbd5e1;
+  --ds-color-secondary-fg: #ffffff;
+
+  --ds-color-success: #15803d;
+  --ds-color-success-hover: #166534;
+  --ds-color-success-fg: #ffffff;
+
+  --ds-color-warning: #ca8a04;
+  --ds-color-warning-hover: #a16207;
+  --ds-color-warning-fg: #0f172a;
+
+  --ds-color-error: #dc2626;
+  --ds-color-error-hover: #b91c1c;
+  --ds-color-error-fg: #ffffff;
+
+  --ds-color-neutral-50: #f8fafc;
+  --ds-color-neutral-100: #f1f5f9;
+  --ds-color-neutral-200: #e2e8f0;
+  --ds-color-neutral-300: #cbd5e1;
+  --ds-color-neutral-400: #94a3b8;
+  --ds-color-neutral-500: #64748b;
+  --ds-color-neutral-600: #475569;
+  --ds-color-neutral-700: #334155;
+  --ds-color-neutral-800: #1e293b;
+  --ds-color-neutral-900: #0f172a;
+  --ds-color-neutral-1000: #020617;
+
+  /**
+   * Tag / Badge — Figma `Tag` (3094:5787). `colors/severity/*`, `colors/semantic/*`, `colors/neutral/*`, `colors/action/*`.
+   */
+  --ds-tag-neutral-bg: #e7eaee;
+  --ds-tag-neutral-fg: #111111;
+  --ds-tag-disabled-bg: #d7dce3;
+  --ds-tag-disabled-fg: #7b8aa3;
+  --ds-tag-critical-bg: #f8d2d4;
+  --ds-tag-critical-fg: #b5000a;
+  --ds-tag-high-bg: #ffe6d5;
+  --ds-tag-high-fg: #ab4700;
+  --ds-tag-medium-bg: #fcf3d1;
+  --ds-tag-medium-fg: #856800;
+  --ds-tag-best-practice-bg: #d6eee0;
+  --ds-tag-best-practice-fg: #0b7338;
+  --ds-tag-low-bg: #e8d9fe;
+  --ds-tag-low-fg: #6929c4;
+  --ds-tag-info-bg: #9fc5dd;
+  --ds-tag-info-fg: #084267;
+  --ds-tag-error-bg: #f3b9b1;
+  --ds-tag-error-fg: #811506;
+  --ds-tag-warning-bg: #ffda99;
+  --ds-tag-warning-fg: #513300;
+  --ds-tag-success-bg: #a3caa4;
+  --ds-tag-success-fg: #0f4a10;
+
+  /**
+   * Upload Area / UploadFile — Figma `3909:10832` (`colors/neutral/area-bg-2` rest fill).
+   * Light: same chroma as tag neutral surface; dark mode uses `bg-neutral-800` on the component.
+   */
+  --ds-area-bg-subtle: var(--ds-tag-neutral-bg);
+  --ds-upload-area-min-height: 12.5rem;
+  --ds-upload-area-max-width: 36rem;
+
+  /**
+   * Input Field — Figma `3909:10835` (`colors/neutral/stroke-2`, `colors/action/field-rest`).
+   */
+  --ds-color-neutral-stroke-2: #a3adbf;
+  --ds-field-rest-bg: #ffffff;
+
+  /**
+   * Upload New App page — Figma `3909:10810` (`component/spacing/*`, layout).
+   */
+  --ds-space-3xl: 4rem;
+  --ds-page-back-to-content-gap: 9.875rem;
+  /** Frame offset from top — Figma `3909:10810` (`top-[142px]`). */
+  --ds-page-padding-top: 8.875rem;
+  --ds-upload-page-max-width: 50.125rem;
+  --ds-page-title-tracking: 0.125rem;
+  /** Footer action row — gap between Cancel / Primary */
+  --ds-space-footer-actions: 1.25rem;
+
+  /**
+   * Severity Banner (4133:13873) — `colors/severity/*`, gradients from Figma MCP.
+   */
+  --ds-severity-banner-critical-bg: linear-gradient(
+    92deg,
+    rgba(248, 210, 212, 0.35) 0%,
+    rgba(248, 210, 212, 0) 98%
+  );
+  /** Left + top/bottom fade strokes (no right edge — Figma 4133:13873). */
+  --ds-severity-banner-critical-stroke: rgba(218, 30, 40, 0.45);
+  --ds-severity-banner-high-border: #ff832b;
+  --ds-severity-banner-high-from: #ffe6d5;
+  --ds-severity-banner-medium-border: #f1c21b;
+  --ds-severity-banner-medium-from: #fcf3d1;
+  --ds-severity-banner-low-border: #8a3ffc;
+  --ds-severity-banner-low-from: #e8d9fe;
+
+  /**
+   * Checkbox (2808:5653) — hover / pressed circular affordance behind 16×16 control (`colors/action/primary-*`).
+   */
+  --ds-checkbox-hover-ripple: rgba(48, 84, 177, 0.14);
+  --ds-checkbox-pressed-ripple: rgba(48, 84, 177, 0.32);
+}
+
+.dark {
+  --ds-field-rest-bg: var(--ds-color-neutral-800);
+  --ds-color-neutral-stroke-2: var(--ds-color-border);
+
+  --ds-color-background: #0f172a;
+  --ds-color-foreground: #f8fafc;
+  --ds-color-muted: #94a3b8;
+  --ds-color-border: #334155;
+  --ds-color-ring: #6d8bd9;
+  --ds-color-text-primary: #f1f5f9;
+
+  --ds-status-indicator-success-text: #4ade80;
+  --ds-status-indicator-inactive-text: #94a3b8;
+
+  --ds-semantic-error-text: #fb923c;
+
+  --ds-color-primary: #5b7fd6;
+  --ds-color-primary-hover: #6d8ee0;
+  --ds-color-primary-active: #4a6ec4;
+  --ds-color-primary-disabled: #3d4f7a;
+  --ds-color-primary-fg: #0f172a;
+
+  --ds-color-secondary: #cbd5e1;
+  --ds-color-secondary-hover: #e2e8f0;
+  --ds-color-secondary-active: #f1f5f9;
+  --ds-color-secondary-disabled: #475569;
+  --ds-color-secondary-fg: #0f172a;
+
+  --ds-color-success: #4ade80;
+  --ds-color-success-hover: #22c55e;
+  --ds-color-success-fg: #052e16;
+
+  --ds-color-warning: #facc15;
+  --ds-color-warning-hover: #eab308;
+  --ds-color-warning-fg: #0f172a;
+
+  --ds-color-error: #f87171;
+  --ds-color-error-hover: #ef4444;
+  --ds-color-error-fg: #0f172a;
+
+  /**
+   * Neutral ramp: **physical** scale (50 = lightest, 1000 = darkest) in both themes.
+   * Do not invert in `.dark` — that made `bg-neutral-900` a light color and broke Figma-style dark chrome.
+   * Theme text uses `--ds-color-foreground` / `--ds-color-muted`, not `text-neutral-900` on dark surfaces.
+   */
+  --ds-color-neutral-50: #f8fafc;
+  --ds-color-neutral-100: #f1f5f9;
+  --ds-color-neutral-200: #e2e8f0;
+  --ds-color-neutral-300: #cbd5e1;
+  --ds-color-neutral-400: #94a3b8;
+  --ds-color-neutral-500: #64748b;
+  --ds-color-neutral-600: #475569;
+  --ds-color-neutral-700: #334155;
+  --ds-color-neutral-800: #1e293b;
+  --ds-color-neutral-900: #0f172a;
+  --ds-color-neutral-1000: #020617;
+
+  --ds-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --ds-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.45), 0 2px 4px -2px rgb(0 0 0 / 0.35);
+  --ds-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --ds-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.55), 0 8px 10px -6px rgb(0 0 0 / 0.45);
+
+  /* Action + toggle follow semantic primary for a cohesive dark UI */
+  --ds-action-primary-rest: var(--ds-color-primary);
+  --ds-action-primary-hover: var(--ds-color-primary-hover);
+  --ds-action-primary-pressed: var(--ds-color-primary-active);
+  --ds-action-on-primary: var(--ds-color-primary-fg);
+  --ds-action-focus-border: var(--ds-color-ring);
+  --ds-action-secondary-fg: #c7d3f3;
+  --ds-action-secondary-hover-bg: #1e293b;
+  --ds-action-secondary-pressed-bg: #334155;
+  --ds-action-disabled-container: #334155;
+  --ds-action-disabled-on-container: #94a3b8;
+
+  --ds-toggle-off-track: #334155;
+  --ds-toggle-off-thumb: #5b7fd6;
+  --ds-toggle-off-thumb-hover: #6d8ee0;
+  --ds-toggle-off-thumb-active: #4a6ec4;
+  --ds-toggle-on-track: #5b7fd6;
+  --ds-toggle-on-track-hover: #6d8ee0;
+  --ds-toggle-on-track-active: #4a6ec4;
+  --ds-toggle-on-thumb: #f8fafc;
+  --ds-toggle-on-thumb-hover: #e2e8f0;
+  --ds-toggle-disabled-off-track: #475569;
+  --ds-toggle-disabled-on-track: #64748b;
+  --ds-color-focus-ring: #9bb2e8;
+
+  /**
+   * Tag — dark theme (`.dark` on `html`). Tinted surfaces + readable fg on dark UI.
+   * Replaces light-only `:root` `--ds-tag-*` when theme toggle is on.
+   */
+  --ds-tag-neutral-bg: #334155;
+  --ds-tag-neutral-fg: #f1f5f9;
+  --ds-tag-disabled-bg: #475569;
+  --ds-tag-disabled-fg: #94a3b8;
+  --ds-tag-critical-bg: #7f1d1d;
+  --ds-tag-critical-fg: #fecaca;
+  --ds-tag-high-bg: #9a3412;
+  --ds-tag-high-fg: #fed7aa;
+  --ds-tag-medium-bg: #854d0e;
+  --ds-tag-medium-fg: #fef3c7;
+  --ds-tag-best-practice-bg: #14532d;
+  --ds-tag-best-practice-fg: #bbf7d0;
+  --ds-tag-low-bg: #581c87;
+  --ds-tag-low-fg: #e9d5ff;
+  --ds-tag-info-bg: #0c4a6e;
+  --ds-tag-info-fg: #bae6fd;
+  --ds-tag-error-bg: #7f1d1d;
+  --ds-tag-error-fg: #fecaca;
+  --ds-tag-warning-bg: #78350f;
+  --ds-tag-warning-fg: #fde68a;
+  --ds-tag-success-bg: #14532d;
+  --ds-tag-success-fg: #bbf7d0;
+
+  --ds-icon-button-border: var(--ds-color-primary);
+  --ds-icon-button-bg-hover: #1e3a5f;
+  --ds-icon-button-bg-pressed: #2a4d73;
+  --ds-icon-button-border-disabled: #475569;
+  --ds-icon-button-icon: #f1f5f9;
+  --ds-icon-button-icon-disabled: #64748b;
+
+  --ds-severity-banner-critical-bg: linear-gradient(
+    92deg,
+    rgba(248, 210, 212, 0.14) 0%,
+    rgba(248, 210, 212, 0) 98%
+  );
+  --ds-severity-banner-critical-stroke: rgba(248, 113, 113, 0.4);
+  --ds-severity-banner-high-border: #fb923c;
+  --ds-severity-banner-high-from: rgba(255, 131, 43, 0.18);
+  --ds-severity-banner-medium-border: #eab308;
+  --ds-severity-banner-medium-from: rgba(252, 243, 209, 0.12);
+  --ds-severity-banner-low-border: #a78bfa;
+  --ds-severity-banner-low-from: rgba(232, 217, 254, 0.14);
+
+  --ds-checkbox-hover-ripple: rgba(91, 127, 214, 0.2);
+  --ds-checkbox-pressed-ripple: rgba(91, 127, 214, 0.4);
+
+  --ds-action-disabled-outline-border: #475569;
+  --ds-action-disabled-outline-fg: #94a3b8;
+}

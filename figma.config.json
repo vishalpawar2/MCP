@@ -1,0 +1,9 @@
+{
+  "codeConnect": {
+    "parser": "react",
+    "include": ["src/**"],
+    "exclude": ["**/*.test.ts", "**/*.test.tsx"],
+    "label": "React",
+    "language": "tsx"
+  }
+}
